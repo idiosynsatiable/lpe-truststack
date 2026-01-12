@@ -1,0 +1,31 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: lpe-truststack
+
+resources:
+  - namespace.yaml
+  - lpe-daemon-deployment.yaml
+  - paasn-deployment.yaml
+  - paasn-service.yaml
+  - audit-engine-deployment.yaml
+  - audit-engine-service.yaml
+  - risk-engine-deployment.yaml
+  - risk-engine-service.yaml
+  - billing-deployment.yaml
+  - billing-service.yaml
+
+configMapGenerator:
+  - name: lpe-config
+    literals:
+      - LPE_DB_URL="sqlite:///data/lpe.db"
+      - PAASN_DB="./paasn.sqlite"
+      - BILLING_DB="./billing.sqlite"
+
+secretGenerator:
+  - name: lpe-secrets
+    literals:
+      - STRIPE_SECRET_KEY="sk_test_..."
+      - STRIPE_WEBHOOK_SECRET="whsec_..."
+      - LICENSE_SIGNING_SEED_HEX="change-me-in-production"
+      - LICENSE_PUBKEY_B64="change-me-in-production"

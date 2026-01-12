@@ -1,0 +1,20 @@
+FROM node:18-slim
+
+WORKDIR /usr/src/app
+
+# Copy application manifests and install dependencies
+COPY ../../services/paasn/package*.json ./
+RUN npm install --production
+
+# Copy application source code
+COPY ../../services/paasn/dist/ ./
+
+# Expose the port the app runs on
+EXPOSE 8788
+
+# Set up a non-root user
+RUN useradd -ms /bin/bash appuser
+USER appuser
+
+# Run the app
+CMD [ "node", "index.js" ]

@@ -1,0 +1,44 @@
+{
+  "event_type": "decision_intent",
+  "metadata": {
+    "schema_version": "1.0",
+    "event_id": "evt_decision_20260111_001",
+    "timestamp": "2026-01-11T13:00:00Z",
+    "actor": "bob@example.com",
+    "signature": "sig_ed25519_bob_approver_key_mno345..."
+  },
+  "decision_id": "dec_20260111_001",
+  "decision_type": "approve",
+  "subject": "deployment_request_prod_v1.2.3",
+  "reason": "All tests passed, security scan clean, stakeholder approval obtained",
+  "approver": "bob@example.com",
+  "expires_at": null,
+  "context": {
+    "related_artifacts": [
+      "blake3_7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b"
+    ],
+    "approval_chain": [
+      {
+        "approver": "alice@example.com",
+        "role": "developer",
+        "timestamp": "2026-01-11T11:55:00Z"
+      },
+      {
+        "approver": "bob@example.com",
+        "role": "tech-lead",
+        "timestamp": "2026-01-11T13:00:00Z"
+      }
+    ],
+    "tests_passed": true,
+    "security_scan_passed": true,
+    "vulnerability_count": 0,
+    "risk_score": 15,
+    "risk_grade": "A",
+    "deployment_window": {
+      "start": "2026-01-11T14:00:00Z",
+      "end": "2026-01-11T16:00:00Z"
+    },
+    "rollback_plan": "automated-rollback-enabled",
+    "monitoring_enabled": true
+  }
+}

@@ -1,0 +1,31 @@
+FROM rust:1.78 as builder
+
+# Create a new empty shell project
+WORKDIR /usr/src
+RUN USER=root cargo new --bin lpe-truststack
+WORKDIR /usr/src/lpe-truststack
+
+# Copy over the manifests
+COPY ../../Cargo.toml Cargo.toml
+COPY ../../crates crates
+
+# Build the release binaries
+RUN cargo build --release
+
+# Final stage
+FROM debian:bullseye-slim
+
+# Copy the binaries from the builder stage
+COPY --from=builder /usr/src/lpe-truststack/target/release/lpe-cli /usr/local/bin/lpe-cli
+COPY --from=builder /usr/src/lpe-truststack/target/release/lpe-daemon /usr/local/bin/lpe-daemon
+
+# Set up a non-root user
+RUN useradd -ms /bin/bash appuser
+USER appuser
+WORKDIR /home/appuser
+
+# Set the entrypoint for the daemon
+ENV LPE_DB_URL="sqlite:///data/lpe.db"
+VOLUME /data
+
+ENTRYPOINT ["lpe-daemon"]

@@ -1,0 +1,16 @@
+[package]
+authors = ["Dallas Cullen Whitten"]
+name = "lpe-cli"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+clap = { workspace = true }
+tokio = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+lpe-core = { path = "../lpe-core" }
+sqlx = { workspace = true }
+ed25519-dalek = { workspace = true }
+rand_core = { workspace = true }
+hex = { workspace = true }

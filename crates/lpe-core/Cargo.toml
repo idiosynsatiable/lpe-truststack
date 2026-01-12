@@ -1,0 +1,19 @@
+[package]
+authors = ["Dallas Cullen Whitten"]
+name = "lpe-core"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+blake3 = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+sqlx = { workspace = true }
+tokio = { workspace = true }
+ed25519-dalek = { workspace = true, features = ["rand_core"] }
+rand = "0.8"

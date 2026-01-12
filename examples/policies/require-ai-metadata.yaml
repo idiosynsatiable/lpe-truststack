@@ -1,0 +1,78 @@
+---
+policy_id: require-ai-metadata
+version: "1.0"
+effective_date: "2026-01-01T00:00:00Z"
+author: ai-governance-team
+description: |
+  Requires all AI-generated outputs to include complete generation metadata.
+  Enables deterministic replay and auditability of AI systems.
+
+rules:
+  - type: require_event_type
+    enabled: true
+    description: "AI outputs must have ai_generation event"
+    event_type: "ai_generation"
+    
+  - type: require_context_field
+    enabled: true
+    description: "Must include model identifier"
+    field: "model"
+    
+  - type: require_context_field
+    enabled: true
+    description: "Must include model version"
+    field: "model_version"
+    
+  - type: require_context_field
+    enabled: true
+    description: "Must include prompt hash for replay"
+    field: "prompt_hash"
+    
+  - type: require_context_field
+    enabled: true
+    description: "Must include output hash for verification"
+    field: "output_hash"
+    
+  - type: require_context_field
+    enabled: true
+    description: "Must declare if generation is deterministic"
+    field: "deterministic"
+    allowed_values:
+      - true
+      - false
+    
+  - type: require_signature
+    enabled: true
+    description: "AI generation events must be signed"
+    trusted_keys:
+      - "pk_ai_system_001"
+      - "pk_ai_system_002"
+
+enforcement:
+  mode: "synchronous"
+  on_violation:
+    action: "deny"
+    notify:
+      - "ai-team@example.com"
+      - "compliance@example.com"
+    create_incident: false
+
+replay_policy:
+  enabled: true
+  description: "Enable deterministic replay of AI generations"
+  require_parameters: true
+  require_seed: true
+  max_replay_age_days: 365
+
+metadata:
+  tags:
+    - "ai"
+    - "governance"
+    - "replay"
+  soc2_controls:
+    - "CC3.1"  # Risk identification
+    - "CC5.2"  # Technology controls
+  emergent_capabilities:
+    - "deterministic_ai_replay"
+    - "ai_audit_trail"
+    - "model_governance"

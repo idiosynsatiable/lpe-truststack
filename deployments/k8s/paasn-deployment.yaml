@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paasn
+  namespace: lpe-truststack
+  labels:
+    app: paasn
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: paasn
+  template:
+    metadata:
+      labels:
+        app: paasn
+    spec:
+      containers:
+        - name: paasn
+          image: lpe-paasn:latest # Replace with your image registry
+          ports:
+            - containerPort: 8788
+          envFrom:
+            - configMapRef:
+                name: lpe-config
+            - secretRef:
+                name: lpe-secrets

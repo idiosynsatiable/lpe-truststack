@@ -1,0 +1,27 @@
+{
+  "event_type": "artifact_signed",
+  "metadata": {
+    "schema_version": "1.0",
+    "event_id": "evt_artifact_20260111_001",
+    "timestamp": "2026-01-11T12:00:00Z",
+    "actor": "alice@example.com",
+    "signature": "sig_ed25519_abc123def456..."
+  },
+  "artifact_hash": "blake3_7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b",
+  "artifact_name": "app-v1.2.3.wasm",
+  "signer_pubkey": "pk_ed25519_production_deploy_key_001",
+  "signature": "sig_ed25519_abc123def456...",
+  "context": {
+    "user_id": "alice@example.com",
+    "tool": "cargo-build",
+    "tool_version": "1.75.0",
+    "build_id": "build_20260111_001",
+    "deployment_target": "production",
+    "approved_by": "bob@example.com",
+    "approval_timestamp": "2026-01-11T11:55:00Z",
+    "ci_pipeline": "github-actions",
+    "commit_hash": "a1b2c3d4e5f6",
+    "repository": "github.com/example/app",
+    "tags": ["release", "production", "v1.2.3"]
+  }
+}

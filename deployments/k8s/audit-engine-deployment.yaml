@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: audit-engine
+  namespace: lpe-truststack
+  labels:
+    app: audit-engine
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: audit-engine
+  template:
+    metadata:
+      labels:
+        app: audit-engine
+    spec:
+      containers:
+        - name: audit-engine
+          image: lpe-audit-engine:latest
+          ports:
+            - containerPort: 8789
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: audit-engine
+  namespace: lpe-truststack
+spec:
+  selector:
+    app: audit-engine
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8789

@@ -1,0 +1,123 @@
+.
+├── Cargo.lock
+├── Cargo.toml
+├── DELIVERY_NOTES.md
+├── FILETREE.txt
+├── FINAL_DELIVERY.md
+├── GITHUB_SETUP.md
+├── IMPLEMENTATION_GUIDE.md
+├── QUICKSTART.md
+├── README.md
+├── crates
+│   ├── lpe-cli
+│   │   ├── Cargo.toml
+│   │   └── src
+│   ├── lpe-core
+│   │   ├── Cargo.toml
+│   │   ├── migrations
+│   │   └── src
+│   └── lpe-daemon
+│       ├── Cargo.toml
+│       └── src
+├── deployments
+│   ├── README.md
+│   ├── docker
+│   │   ├── Dockerfile.audit-engine
+│   │   ├── Dockerfile.billing
+│   │   ├── Dockerfile.paasn
+│   │   ├── Dockerfile.risk-engine
+│   │   └── Dockerfile.rust
+│   ├── k8s
+│   │   ├── audit-engine-deployment.yaml
+│   │   ├── billing-deployment.yaml
+│   │   ├── kustomization.yaml
+│   │   ├── lpe-daemon-deployment.yaml
+│   │   ├── namespace.yaml
+│   │   ├── paasn-deployment.yaml
+│   │   ├── paasn-service.yaml
+│   │   └── risk-engine-deployment.yaml
+│   └── scripts
+├── docs
+│   ├── ARCHITECTURE.md
+│   ├── OPERATOR_PLAYBOOK.md
+│   ├── RUNBOOK_DISASTER_RECOVERY.md
+│   ├── RUNBOOK_INCIDENT_RESPONSE.md
+│   ├── RUNBOOK_KEY_ROTATION.md
+│   ├── SOC2_CONTROL_MATRIX.md
+│   ├── SOC2_MAPPING.md
+│   └── THREAT_MODEL.md
+├── examples
+│   ├── README.md
+│   ├── events
+│   │   ├── ai_generation.json
+│   │   ├── artifact_signed.json
+│   │   └── decision_intent.json
+│   └── policies
+│       ├── no-deploy-without-provenance.yaml
+│       └── require-ai-metadata.yaml
+├── provided_code.txt
+├── schemas
+├── scripts
+│   └── bootstrap_repo.sh
+├── services
+│   ├── audit-engine
+│   │   ├── package.json
+│   │   ├── src
+│   │   └── tsconfig.json
+│   ├── billing
+│   │   ├── README.md
+│   │   ├── package.json
+│   │   ├── src
+│   │   └── tsconfig.json
+│   ├── frontend
+│   ├── paasn
+│   │   ├── package.json
+│   │   ├── src
+│   │   └── tsconfig.json
+│   └── risk-engine
+│       ├── package.json
+│       ├── src
+│       └── tsconfig.json
+├── test-data
+├── tests
+│   ├── e2e
+│   ├── integration
+│   │   ├── test_chain_continuity.sh
+│   │   ├── test_signature_verification.sh
+│   │   ├── test_tamper_detection.sh
+│   │   └── test_webhook_idempotency.sh
+│   └── run_all_tests.sh
+└── web
+    ├── client
+    │   ├── index.html
+    │   ├── public
+    │   └── src
+    ├── components.json
+    ├── drizzle
+    │   ├── 0000_next_drax.sql
+    │   ├── meta
+    │   ├── migrations
+    │   ├── relations.ts
+    │   └── schema.ts
+    ├── drizzle.config.ts
+    ├── package.json
+    ├── patches
+    │   └── wouter@3.7.1.patch
+    ├── pnpm-lock.yaml
+    ├── server
+    │   ├── _core
+    │   ├── auth.logout.test.ts
+    │   ├── db.ts
+    │   ├── routers.ts
+    │   └── storage.ts
+    ├── shared
+    │   ├── _core
+    │   ├── const.ts
+    │   └── types.ts
+    ├── todo.md
+    ├── tsconfig.json
+    ├── vite.config.ts
+    ├── vite.config.ts.bak
+    └── vitest.config.ts
+
+44 directories, 76 files

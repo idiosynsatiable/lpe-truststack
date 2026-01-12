@@ -1,0 +1,55 @@
+---
+policy_id: no-deploy-without-provenance
+version: "1.0"
+effective_date: "2026-01-01T00:00:00Z"
+author: security-team
+description: |
+  Prevents deployment of any artifact that lacks a signed provenance record.
+  This is the foundational policy for the Trust Operating System.
+
+rules:
+  - type: require_signature
+    enabled: true
+    description: "All artifacts must be signed by a trusted key"
+    trusted_keys:
+      - "pk_production_deploy_key_001"
+      - "pk_production_deploy_key_002"
+    
+  - type: require_context_field
+    enabled: true
+    description: "All artifacts must include deployment context"
+    field: "deployment_target"
+    allowed_values:
+      - "production"
+      - "staging"
+      - "development"
+    
+  - type: require_context_field
+    enabled: true
+    description: "All artifacts must include approver information"
+    field: "approved_by"
+    
+  - type: deny_pattern
+    enabled: true
+    description: "Block deployment of known vulnerable artifacts"
+    pattern: ".*vulnerable.*"
+    applies_to: "artifact_name"
+
+enforcement:
+  mode: "synchronous"  # Block deployment immediately
+  on_violation:
+    action: "deny"
+    notify:
+      - "security@example.com"
+      - "ops@example.com"
+    create_incident: true
+
+metadata:
+  tags:
+    - "deployment"
+    - "security"
+    - "compliance"
+  soc2_controls:
+    - "CC5.1"  # Control activity selection
+    - "CC7.1"  # Change management
+    - "CC8.1"  # Change authorization

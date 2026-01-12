@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lpe-daemon
+  namespace: lpe-truststack
+  labels:
+    app: lpe-daemon
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lpe-daemon
+  template:
+    metadata:
+      labels:
+        app: lpe-daemon
+    spec:
+      containers:
+        - name: lpe-daemon
+          image: lpe-rust:latest # Replace with your image registry
+          envFrom:
+            - configMapRef:
+                name: lpe-config
+          volumeMounts:
+            - name: lpe-data
+              mountPath: /data
+      volumes:
+        - name: lpe-data
+          persistentVolumeClaim:
+            claimName: lpe-data-pvc
