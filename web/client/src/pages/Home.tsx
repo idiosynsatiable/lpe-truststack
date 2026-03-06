@@ -18,7 +18,7 @@ export default function Home() {
             <span className="text-xl font-bold">LPE-TrustStack</span>
           </div>
           <div className="flex items-center gap-4">
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/idiosynsatiable/lpe-truststack" target="_blank" rel="noopener noreferrer">
               <Button variant="ghost" size="sm">
                 <Github className="h-4 w-4 mr-2" />
                 GitHub
@@ -56,7 +56,7 @@ export default function Home() {
                 <Button size="lg">Get Started</Button>
               </a>
             )}
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/idiosynsatiable/lpe-truststack" target="_blank" rel="noopener noreferrer">
               <Button size="lg" variant="outline">
                 <Github className="h-5 w-5 mr-2" />
                 View on GitHub
@@ -215,13 +215,13 @@ export default function Home() {
               <span className="font-semibold">LPE-TrustStack</span>
             </div>
             <div className="flex gap-6 text-sm text-muted-foreground">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
+              <a href="https://github.com/idiosynsatiable/lpe-truststack" target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
                 Documentation
               </a>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
+              <a href="https://github.com/idiosynsatiable/lpe-truststack" target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
                 GitHub
               </a>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
+              <a href="https://github.com/idiosynsatiable/lpe-truststack" target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
                 Support
               </a>
             </div>

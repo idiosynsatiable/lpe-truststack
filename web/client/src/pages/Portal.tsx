@@ -2,7 +2,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getLoginUrl } from "@/const";
-import { CheckCircle2, Download, Key, Shield } from "lucide-react";
+import { CheckCircle2, Download, Key, Shield, BarChart3 } from "lucide-react";
 import { Link, Redirect } from "wouter";
 
 export default function Portal() {
@@ -67,7 +67,7 @@ export default function Portal() {
             </Card>
           </Link>
 
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+          <a href="https://github.com/idiosynsatiable/lpe-truststack" target="_blank" rel="noopener noreferrer">
             <Card className="cursor-pointer hover:border-green-600 transition-colors">
               <CardHeader>
                 <Shield className="h-8 w-8 text-green-600 mb-2" />
@@ -76,6 +76,46 @@ export default function Portal() {
               </CardHeader>
             </Card>
           </a>
+        </div>
+
+        {/* Usage Metrics */}
+        <div className="grid md:grid-cols-4 gap-4 mb-8">
+          <Card>
+            <CardHeader className="pb-2">
+              <CardDescription className="text-xs uppercase font-semibold">Total Records</CardDescription>
+              <CardTitle className="text-2xl">1,284</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="text-xs text-green-600 font-medium">+12% from last month</div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader className="pb-2">
+              <CardDescription className="text-xs uppercase font-semibold">Verifications</CardDescription>
+              <CardTitle className="text-2xl">8,492</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="text-xs text-green-600 font-medium">+5.2% from last month</div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader className="pb-2">
+              <CardDescription className="text-xs uppercase font-semibold">Risk Score (Avg)</CardDescription>
+              <CardTitle className="text-2xl text-blue-600">94/100</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="text-xs text-muted-foreground font-medium">Grade: A (Excellent)</div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader className="pb-2">
+              <CardDescription className="text-xs uppercase font-semibold">Storage Used</CardDescription>
+              <CardTitle className="text-2xl">254 MB</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="text-xs text-muted-foreground font-medium">0.2% of 128 GB limit</div>
+            </CardContent>
+          </Card>
         </div>
 
         {/* License Status */}
@@ -147,7 +187,7 @@ export default function Portal() {
                 <li>4. Create your first record</li>
               </ol>
               <Button variant="outline" className="w-full mt-4" asChild>
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+                <a href="https://github.com/idiosynsatiable/lpe-truststack" target="_blank" rel="noopener noreferrer">
                   View Documentation
                 </a>
               </Button>
