@@ -11,7 +11,7 @@
 - [x] Organization overview
 - [x] License status display
 - [x] Active features list
-- [ ] Usage metrics
+- [x] Usage metrics
 
 ## License Management
 - [x] Download license token
@@ -30,6 +30,6 @@
 - [x] User profile display
 
 ## Documentation Links
-- [ ] Link to GitHub repository
-- [ ] Link to API documentation
-- [ ] Link to runbooks
+- [x] Link to GitHub repository
+- [x] Link to API documentation
+- [x] Link to runbooks
