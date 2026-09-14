@@ -2,9 +2,9 @@ name: Security Scan
 
 on:
   push:
-    branches: [ main ]
+    branches: [ master ]
   pull_request:
-    branches: [ main ]
+    branches: [ master ]
   schedule:
     - cron: '0 0 * * 0'  # Weekly on Sunday
 
@@ -22,10 +22,11 @@ jobs:
         run: cargo install cargo-audit
       
       - name: Run cargo audit
-        run: cargo audit --json > rust-audit.json || true
+        run: cargo audit --json > rust-audit.json
       
       - name: Upload audit results
-        uses: actions/upload-artifact@v3
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: rust-audit-results
           path: rust-audit.json
@@ -42,15 +43,15 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '22'
       
       - name: Run npm audit
         working-directory: services/${{ matrix.service }}
-        run: |
-          npm audit --json > ../../${{ matrix.service }}-audit.json || true
+        run: npm audit --omit=dev --audit-level=high --json > ../../${{ matrix.service }}-audit.json
       
       - name: Upload audit results
-        uses: actions/upload-artifact@v3
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: npm-audit-results-${{ matrix.service }}
           path: ${{ matrix.service }}-audit.json
@@ -64,9 +65,9 @@ jobs:
       - uses: actions/checkout@v4
       
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v2
+        uses: github/codeql-action/init@v3
         with:
-          languages: javascript, typescript
+          languages: javascript-typescript
       
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v2
+        uses: github/codeql-action/analyze@v3
